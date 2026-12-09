@@ -36,6 +36,12 @@ jobs:
           curl -fsSL "https://codeload.github.com/Chainfire/libsuperuser/tar.gz/226d21bb5b68073f483f2c151208ee1e95ad8aae" -o "$RUNNER_TEMP/libsuperuser.tar.gz"
           tar -xzf "$RUNNER_TEMP/libsuperuser.tar.gz" -C "$RUNNER_TEMP"
           cp -R "$RUNNER_TEMP/libsuperuser-226d21bb5b68073f483f2c151208ee1e95ad8aae/libsuperuser/src/eu" app/src/main/java/
+          cat > app/src/main/java/eu/chainfire/libsuperuser/BuildConfig.java <<'EOF'
+          package eu.chainfire.libsuperuser;
+          public final class BuildConfig {
+              public static final boolean DEBUG = false;
+          }
+          EOF
           curl -fsSL "https://raw.githubusercontent.com/bywhat/XposedBridgeApi/2e1a7ae92d57afd6dad54cf89ca7120f8213a0ea/XposedBridgeAPI-82.jar" -o xposed-api-82.jar
           echo "f48c635f1c7469fdec0e00ad2ea0b7a6b2f5b55065784a35b7ca3a84615e8e25  xposed-api-82.jar" | sha256sum --check
           sed -i "/compile 'eu.chainfire:libsuperuser:1.0.0.201704021214'/d; /provided 'de.robv.android.xposed:api:82'/d" app/build.gradle
