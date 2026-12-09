@@ -1,0 +1,42 @@
+name: Build CorePatch 2.1 for Android 8.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out CorePatch 2.1 source
+        uses: actions/checkout@v4
+        with:
+          ref: b1df9f0366cc849463a8f2ee61ccfb604f6f0cc7
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 8.1 build SDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-27" "build-tools;27.0.3"
+
+      - name: Set up Java 8 for Gradle 4.1
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Build release APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon clean assembleRelease
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: corepatch-2.1-android-8.1
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
