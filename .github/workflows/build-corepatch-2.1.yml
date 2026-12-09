@@ -15,6 +15,12 @@ jobs:
         with:
           ref: b1df9f0366cc849463a8f2ee61ccfb604f6f0cc7
 
+      - name: Set up Java 17 for Android SDK tools
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
